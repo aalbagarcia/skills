@@ -1,0 +1,7 @@
+[tools]
+claude = "latest"
+opencode = "latest"
+
+[tasks.enable-coding-mentor]
+description = "Enables coding mentor skill in supported providers"
+file = ".config/mise/tasks/enable-coding-mentor"
