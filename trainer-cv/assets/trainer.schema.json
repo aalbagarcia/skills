@@ -1,0 +1,306 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "trainer.schema.json",
+  "title": "Trainer CV",
+  "description": "Public data for a trainer CV. One file feeds the web page and every PDF.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "meta", "basics", "profile", "numbers", "courses", "teaching_approach",
+    "training_experience", "engineering_experience", "education", "languages"
+  ],
+  "properties": {
+    "meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["version", "updated", "languages", "default_language"],
+      "properties": {
+        "version": { "type": "integer" },
+        "updated": { "$ref": "#/$defs/date" },
+        "languages": {
+          "description": "Language codes the CV is published in.",
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/lang" }
+        },
+        "default_language": { "$ref": "#/$defs/lang" }
+      }
+    },
+    "basics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "headline", "location", "email", "links"],
+      "properties": {
+        "name": { "type": "string" },
+        "headline": { "$ref": "#/$defs/localised" },
+        "location": { "$ref": "#/$defs/localised" },
+        "availability": {
+          "description": "Where courses can be delivered, for example on-site abroad and remote.",
+          "$ref": "#/$defs/localised"
+        },
+        "email": { "type": "string" },
+        "links": { "type": "array", "items": { "$ref": "#/$defs/plain_link" } }
+      }
+    },
+    "profile": {
+      "description": "Three or four sentences.",
+      "$ref": "#/$defs/localised"
+    },
+    "numbers": {
+      "description": "Verified figures only, stated as floors such as 110+.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["value", "label"],
+        "properties": {
+          "value": { "type": "string" },
+          "label": { "$ref": "#/$defs/localised" }
+        }
+      }
+    },
+    "courses": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["areas"],
+      "properties": {
+        "intro": { "$ref": "#/$defs/localised" },
+        "delivery": {
+          "description": "Format, schedule and group size, stated once for the whole catalogue.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["label", "text"],
+            "properties": {
+              "label": { "$ref": "#/$defs/localised" },
+              "text": { "$ref": "#/$defs/localised" }
+            }
+          }
+        },
+        "areas": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "name", "courses"],
+            "properties": {
+              "id": { "$ref": "#/$defs/id" },
+              "name": { "$ref": "#/$defs/localised" },
+              "courses": { "type": "array", "items": { "$ref": "#/$defs/course" } }
+            }
+          }
+        },
+        "on_request": {
+          "description": "Technologies the trainer can teach but has not delivered as a course.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["topics"],
+          "properties": {
+            "topics": { "type": "array", "items": { "type": "string" } },
+            "note": { "$ref": "#/$defs/localised" }
+          }
+        },
+        "previously_taught": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "teaching_approach": {
+      "description": "Soft skills written as behaviours in the classroom.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["title", "text"],
+        "properties": {
+          "title": { "$ref": "#/$defs/localised" },
+          "text": { "$ref": "#/$defs/localised" }
+        }
+      }
+    },
+    "training_experience": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "role", "start", "end"],
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "role": { "$ref": "#/$defs/localised" },
+          "organisation": { "type": ["string", "null"] },
+          "url": { "type": "string" },
+          "location": { "$ref": "#/$defs/localised" },
+          "start": { "$ref": "#/$defs/date" },
+          "end": { "$ref": "#/$defs/date_or_present" },
+          "highlights": { "$ref": "#/$defs/localised_list" },
+          "sectors": {
+            "description": "How clients without permission to be named appear in public.",
+            "$ref": "#/$defs/localised_list"
+          },
+          "clients": {
+            "description": "Only clients who gave permission to be named publicly.",
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "periods": {
+            "description": "A long record grouped by years, newest first.",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["start", "end", "summary"],
+              "properties": {
+                "start": { "$ref": "#/$defs/date" },
+                "end": { "$ref": "#/$defs/date_or_present" },
+                "summary": { "$ref": "#/$defs/localised" },
+                "details": { "$ref": "#/$defs/localised_list" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "engineering_experience": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "organisation", "start", "end", "roles"],
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "organisation": { "type": "string" },
+          "url": { "type": "string" },
+          "location": { "$ref": "#/$defs/localised" },
+          "start": { "$ref": "#/$defs/date" },
+          "end": { "$ref": "#/$defs/date_or_present" },
+          "roles": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["title"],
+              "properties": {
+                "title": { "$ref": "#/$defs/localised" },
+                "start": { "$ref": "#/$defs/date" },
+                "end": { "$ref": "#/$defs/date_or_present" }
+              }
+            }
+          },
+          "summary": { "$ref": "#/$defs/localised" },
+          "highlights": { "$ref": "#/$defs/localised_list" }
+        }
+      }
+    },
+    "talks_and_community": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["type"],
+        "properties": {
+          "type": { "enum": ["talk", "community", "publication"] },
+          "title": { "$ref": "#/$defs/localised" },
+          "venue": { "$ref": "#/$defs/localised" },
+          "date": { "$ref": "#/$defs/date" },
+          "link": { "$ref": "#/$defs/localised_link" },
+          "text": { "$ref": "#/$defs/localised" }
+        },
+        "if": { "properties": { "type": { "const": "talk" } } },
+        "then": { "required": ["title"] },
+        "else": { "required": ["text"] }
+      }
+    },
+    "education": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["title", "institution", "status"],
+        "properties": {
+          "title": { "$ref": "#/$defs/localised" },
+          "institution": { "type": "string" },
+          "year": { "$ref": "#/$defs/date_or_present" },
+          "status": { "enum": ["completed", "in_progress"] },
+          "url": { "description": "Link to a verifiable certificate.", "type": "string" }
+        }
+      }
+    },
+    "languages": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["spoken"],
+      "properties": {
+        "spoken": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["language", "level"],
+            "properties": {
+              "language": { "$ref": "#/$defs/localised" },
+              "level": { "$ref": "#/$defs/localised" }
+            }
+          }
+        },
+        "course_delivery": { "$ref": "#/$defs/localised" }
+      }
+    }
+  },
+  "$defs": {
+    "lang": { "type": "string", "pattern": "^[a-z]{2}$" },
+    "id": {
+      "description": "Stable identifier, lower case with hyphens. The private data file refers to it.",
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "date": {
+      "description": "Quoted string: YYYY, YYYY-MM or YYYY-MM-DD.",
+      "type": "string",
+      "pattern": "^[0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?$"
+    },
+    "date_or_present": {
+      "description": "A date, or null for present or not yet known.",
+      "anyOf": [{ "$ref": "#/$defs/date" }, { "type": "null" }]
+    },
+    "localised": {
+      "description": "Text per language code. Inline Markdown is allowed.",
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": false,
+      "patternProperties": { "^[a-z]{2}$": { "type": "string" } }
+    },
+    "localised_list": { "type": "array", "items": { "$ref": "#/$defs/localised" } },
+    "plain_link": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["label", "url"],
+      "properties": { "label": { "type": "string" }, "url": { "type": "string" } }
+    },
+    "localised_link": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["label", "url"],
+      "properties": { "label": { "$ref": "#/$defs/localised" }, "url": { "type": "string" } }
+    },
+    "course": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "hours", "status"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "name": { "$ref": "#/$defs/localised" },
+        "description": { "description": "Audience and level.", "$ref": "#/$defs/localised" },
+        "hours": { "description": "Usual duration.", "type": "integer", "minimum": 1 },
+        "status": {
+          "description": "established: taught many times. delivered: taught, with years. returning: taught in the past, back in the catalogue. new: never delivered.",
+          "enum": ["established", "delivered", "returning", "new"]
+        },
+        "status_note": { "$ref": "#/$defs/localised" },
+        "materials": {
+          "description": "Public course material, or null when there is none yet.",
+          "anyOf": [{ "$ref": "#/$defs/localised_link" }, { "type": "null" }]
+        }
+      }
+    }
+  }
+}

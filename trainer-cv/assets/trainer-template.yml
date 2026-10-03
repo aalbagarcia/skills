@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=./trainer.schema.json
+# Trainer CV, public data. Field descriptions are in trainer.schema.json.
+meta:
+  version: 1
+  updated: "2026-01-01"
+  languages: [en]
+  default_language: en
+
+basics:
+  name: ""
+  headline:
+    en: ""
+  location:
+    en: ""
+  availability:
+    en: ""
+  email: ""
+  links: []
+
+profile:
+  en: ""
+
+numbers: []
+
+courses:
+  intro:
+    en: ""
+  delivery: []
+  areas: []
+  on_request:
+    topics: []
+    note:
+      en: ""
+  previously_taught: []
+
+teaching_approach: []
+training_experience: []
+engineering_experience: []
+talks_and_community: []
+education: []
+
+languages:
+  spoken: []
+  course_delivery:
+    en: ""
